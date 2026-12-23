@@ -1,0 +1,24 @@
+{
+  "name": "agent-arena",
+  "version": "0.1.0",
+  "description": "Game AI techniques and a language model play the same tactics game, with a rating table and a viewer that shows what each one was thinking.",
+  "license": "MIT",
+  "author": "Christian Xavier Nieto",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "tournament": "node src/tournament.ts",
+    "dev": "vite web",
+    "build": "tsc --noEmit && vite build web"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

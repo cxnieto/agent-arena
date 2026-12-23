@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>agent-arena</title>
+    <meta name="description" content="Watch game AI techniques play each other and see what each one was thinking." />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>agent-arena</h1>
+      <a href="https://github.com/cxnieto/agent-arena">Code</a>
+    </header>
+    <main>
+      <section class="stage">
+        <div class="players">
+          <label class="a">Mint <select id="a"></select></label>
+          <label class="b">Amber <select id="b"></select></label>
+          <label>Map <input id="seed" type="number" min="1" max="9999" value="7" /></label>
+        </div>
+        <svg id="board" viewBox="0 0 900 900" role="img" aria-label="Game board"></svg>
+        <div class="controls">
+          <button id="play">Play</button>
+          <button id="step" class="alt">Next move</button>
+          <button id="restart" class="alt">Restart</button>
+          <label>Speed <input id="speed" type="range" min="1" max="12" value="4" /></label>
+        </div>
+        <input id="time" type="range" min="0" max="0" value="0" aria-label="Move" />
+      </section>
+      <section class="side">
+        <div id="status" aria-live="polite"></div>
+        <h2>What they were thinking</h2>
+        <ol id="log"></ol>
+      </section>
+    </main>
+    <section class="table">
+      <h2>Rating</h2>
+      <div class="scroll"><table id="ratings"></table></div>
+      <p id="note"></p>
+    </section>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,142 @@
+{
+ "maps": 100,
+ "llmMaps": 10,
+ "table": [
+  {
+   "name": "mcts",
+   "rating": 1344,
+   "won": 842,
+   "games": 1020,
+   "interval": [
+    0.8009877863606638,
+    0.8475500343334748
+   ],
+   "ms": 0.9878941265354638
+  },
+  {
+   "name": "behavior-tree",
+   "rating": 1162,
+   "won": 608,
+   "games": 1020,
+   "interval": [
+    0.5656591653805102,
+    0.6257766973545066
+   ],
+   "ms": 0.018538458376069628
+  },
+  {
+   "name": "goap",
+   "rating": 1137,
+   "won": 574,
+   "games": 1020,
+   "interval": [
+    0.5321235021343874,
+    0.5928958367946031
+   ],
+   "ms": 0.02642333330103543
+  },
+  {
+   "name": "utility",
+   "rating": 1111,
+   "won": 537,
+   "games": 1020,
+   "interval": [
+    0.4957866874315284,
+    0.5569558461791395
+   ],
+   "ms": 0.020206088441337845
+  },
+  {
+   "name": "fsm",
+   "rating": 1091,
+   "won": 510,
+   "games": 1020,
+   "interval": [
+    0.4693726310728202,
+    0.5306273689271799
+   ],
+   "ms": 0.015843791254637623
+  },
+  {
+   "name": "llm:smollm2-135m-instruct",
+   "rating": 611,
+   "won": 14,
+   "games": 120,
+   "interval": [
+    0.07078052921096241,
+    0.18633501193191693
+   ],
+   "ms": 384.18655271097333
+  },
+  {
+   "name": "random",
+   "rating": 543,
+   "won": 35,
+   "games": 1020,
+   "interval": [
+    0.024774539873174812,
+    0.04734755401322324
+   ],
+   "ms": 0.0007673682499851441
+  }
+ ],
+ "wins": {
+  "random": {
+   "fsm": 7,
+   "behavior-tree": 3,
+   "utility": 9,
+   "goap": 3,
+   "mcts": 5,
+   "llm:smollm2-135m-instruct": 8
+  },
+  "fsm": {
+   "random": 193,
+   "behavior-tree": 85,
+   "utility": 82,
+   "goap": 83,
+   "mcts": 48,
+   "llm:smollm2-135m-instruct": 19
+  },
+  "behavior-tree": {
+   "random": 197,
+   "fsm": 115,
+   "utility": 114,
+   "goap": 110,
+   "mcts": 52,
+   "llm:smollm2-135m-instruct": 20
+  },
+  "utility": {
+   "random": 191,
+   "fsm": 118,
+   "behavior-tree": 86,
+   "goap": 91,
+   "mcts": 31,
+   "llm:smollm2-135m-instruct": 20
+  },
+  "goap": {
+   "random": 197,
+   "fsm": 117,
+   "behavior-tree": 90,
+   "utility": 109,
+   "mcts": 41,
+   "llm:smollm2-135m-instruct": 20
+  },
+  "mcts": {
+   "random": 195,
+   "fsm": 152,
+   "behavior-tree": 148,
+   "utility": 169,
+   "goap": 159,
+   "llm:smollm2-135m-instruct": 19
+  },
+  "llm:smollm2-135m-instruct": {
+   "random": 12,
+   "fsm": 1,
+   "mcts": 1
+  }
+ },
+ "llm": {
+  "calls": 3062,
+  "invalid": 2720
+ }
+}
