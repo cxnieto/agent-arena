@@ -9,15 +9,17 @@
   </head>
   <body>
     <header>
-      <h1>agent-arena</h1>
-      <a href="https://github.com/cxnieto/agent-arena">Code</a>
+      <div>
+        <h1>Two game AIs. One board. Who thinks better?</h1>
+        <p>Pick a technique for each side and press Play. Beside the board you can read what each one had in mind at every move.</p>
+      </div>
+      <a href="https://github.com/cxnieto/agent-arena">See the code</a>
     </header>
     <main>
       <section class="stage">
         <div class="players">
-          <label class="a">Mint <select id="a"></select></label>
-          <label class="b">Amber <select id="b"></select></label>
-          <label>Map <input id="seed" type="number" min="1" max="9999" value="7" /></label>
+          <div class="a"><label for="a">Blue circle</label><select id="a"></select><p id="a-is"></p></div>
+          <div class="b"><label for="b">Red square</label><select id="b"></select><p id="b-is"></p></div>
         </div>
         <svg id="board" viewBox="0 0 900 900" role="img" aria-label="Game board"></svg>
         <div class="controls">
@@ -25,8 +27,10 @@
           <button id="step" class="alt">Next move</button>
           <button id="restart" class="alt">Restart</button>
           <label>Speed <input id="speed" type="range" min="1" max="12" value="4" /></label>
+          <label>Map <input id="seed" type="number" min="1" max="9999" value="7" /></label>
         </div>
         <input id="time" type="range" min="0" max="0" value="0" aria-label="Move" />
+        <p class="key">The number on each piece is its health. The cross heals, the bullets are ammunition, and walls stop shots.</p>
       </section>
       <section class="side">
         <div id="status" aria-live="polite"></div>
@@ -35,7 +39,8 @@
       </section>
     </main>
     <section class="table">
-      <h2>Rating</h2>
+      <h2>Who wins more</h2>
+      <p>Every technique played every other one, on the same maps and from both sides.</p>
       <div class="scroll"><table id="ratings"></table></div>
       <p id="note"></p>
     </section>

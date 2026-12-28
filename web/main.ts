@@ -17,7 +17,18 @@ const playButton = byId<HTMLButtonElement>("play");
 const log = byId<HTMLOListElement>("log");
 const status = byId<HTMLDivElement>("status");
 
-const COLORS = ["#64ffda", "#ffb454"];
+const COLORS = ["#1f5fd6", "#cf3340"];
+const ABOUT: Record<string, [name: string, how: string]> = {
+  random: ["Random", "Any legal move, without thinking."],
+  fsm: ["State machine", "Always in one mode, such as attack or flee, with fixed rules to change it."],
+  "behavior-tree": ["Behavior tree", "Goes down a list of priorities and does the first one it can."],
+  utility: ["Utility", "Gives points to every move and takes the best."],
+  goap: ["GOAP", "Chooses a goal and plans the steps to reach it."],
+  mcts: ["MCTS", "Plays hundreds of imaginary games before each move."],
+  llm: ["Language model", "A tiny model of 135M that reads the board as text."],
+};
+const nameOf = (id: string): string => ABOUT[id.split(":")[0]]?.[0] ?? id;
+const MOVES: Record<string, string> = { north: "Goes up", south: "Goes down", west: "Goes left", east: "Goes right", shoot: "Shoots", guard: "Covers" };
 const CELL = 100;
 
 let players: [Agent, Agent];
@@ -40,16 +51,19 @@ const center = (cell: number): [number, number] => [xOf(cell) * CELL + CELL / 2,
 function draw(at: State, last?: Turn): void {
   board.replaceChildren();
   for (let i = 1; i < SIZE; i++) {
-    svg("path", { d: `M${i * CELL} 0V900M0 ${i * CELL}H900`, stroke: "#1a2440", "stroke-width": 2 });
+    svg("path", { d: `M${i * CELL} 0V900M0 ${i * CELL}H900`, stroke: "#dbe2ee", "stroke-width": 2 });
   }
   at.walls.forEach((wall, cell) => {
-    if (wall) svg("rect", { x: xOf(cell) * CELL + 5, y: yOf(cell) * CELL + 5, width: 90, height: 90, rx: 10, fill: "#2a3759" });
+    if (!wall) return;
+    const box = { x: xOf(cell) * CELL + 5, width: 90, rx: 9 };
+    svg("rect", { ...box, y: yOf(cell) * CELL + 14, height: 82, fill: "#2c3750" });
+    svg("rect", { ...box, y: yOf(cell) * CELL + 4, height: 76, fill: "#58678a" });
   });
   at.items.forEach((item, cell) => {
     const [x, y] = center(cell);
-    if (item === MED) svg("path", { d: `M${x - 20} ${y}h40M${x} ${y - 20}v40`, stroke: "#ff8fa3", "stroke-width": 13, "stroke-linecap": "round" });
+    if (item === MED) svg("path", { d: `M${x - 20} ${y}h40M${x} ${y - 20}v40`, stroke: "#1d8a4e", "stroke-width": 15, "stroke-linecap": "round" });
     if (item === AMMO)
-      for (const dx of [-13, 0, 13]) svg("rect", { x: x + dx - 4, y: y - 17, width: 8, height: 34, rx: 4, fill: "#8892b0" });
+      for (const dx of [-13, 0, 13]) svg("rect", { x: x + dx - 4, y: y - 17, width: 8, height: 34, rx: 4, fill: "#a86a00" });
   });
   if (last?.decision.action === SHOOT) {
     const [x1, y1] = center(at.units[last.side].pos);
@@ -62,9 +76,16 @@ function draw(at: State, last?: Turn): void {
     if (unit.guard) svg("circle", { cx: x, cy: y, r: 43, fill: "none", stroke: COLORS[side], "stroke-width": 5 });
     if (side === 0) svg("circle", { cx: x, cy: y, r: 30, fill: COLORS[side], opacity: dead ? 0.25 : 1 });
     else svg("rect", { x: x - 27, y: y - 27, width: 54, height: 54, rx: 9, fill: COLORS[side], opacity: dead ? 0.25 : 1 });
-    const label = svg("text", { x, y: y + 10, "text-anchor": "middle", "font-size": 28, "font-weight": 700, fill: "#0a0f1e", "font-family": "system-ui" });
+    const label = svg("text", { x, y: y + 10, "text-anchor": "middle", "font-size": 28, "font-weight": 700, fill: "#fff", "font-family": "system-ui" });
     label.textContent = String(Math.max(0, unit.hp));
   });
+}
+
+/** The engine speaks of compass points and percentages; who watches sees arrows of the board. */
+function explain(agent: string, why: string): string {
+  const words: Record<string, string> = { north: "up", south: "down", west: "left", east: "right", guard: "cover" };
+  const text = why.replace(/\b(north|south|west|east|guard)\b/g, (w) => words[w]);
+  return agent === "mcts" ? `Would win with ${text}` : text;
 }
 
 function element(tag: string, className: string, text = ""): HTMLElement {
@@ -85,12 +106,12 @@ function show(index: number): void {
       fill.style.width = `${(100 * Math.max(0, unit.hp)) / MAX_HP}%`;
       fill.style.background = COLORS[side];
       track.append(fill);
-      row.append(element("span", side ? "b" : "a", players[side].name), track, element("span", "", `${unit.ammo} ammo`));
+      row.append(element("span", side ? "b" : "a", nameOf(players[side].name)), track, element("span", "", unit.ammo === 1 ? "1 bullet" : `${unit.ammo} bullets`));
       return row;
     }),
   );
   const won = winner(at);
-  const message = won !== null ? `${players[won].name} wins after ${at.ply} moves` : at.ply >= STORM ? "Storm: every move costs 1 health" : "";
+  const message = won !== null ? `${nameOf(players[won].name)} wins after ${at.ply} moves` : at.ply >= STORM ? "Storm: each move now costs 1 health" : "";
   status.append(element("div", `result ${won === 1 ? "b" : "a"}`, message));
   [...log.children].forEach((li, i) => li.classList.toggle("on", i === index - 1));
   const current = log.children[index - 1] as HTMLElement | undefined;
@@ -104,6 +125,8 @@ function restart(): void {
   state = createState(n);
   rng = mulberry32(n ^ 0x9e3779b9);
   players = [agents[pickA.value](), agents[pickB.value]()];
+  byId("a-is").textContent = ABOUT[pickA.value]?.[1] ?? "";
+  byId("b-is").textContent = ABOUT[pickB.value]?.[1] ?? "";
   turns = [];
   log.replaceChildren();
   show(0);
@@ -126,8 +149,8 @@ async function advance(): Promise<boolean> {
   const n = turns.length;
   li.append(
     element("span", "n", String(n)),
-    element("span", turn.side ? "b" : "a", ACTION_NAMES[turn.decision.action]),
-    element("span", "", turn.decision.why),
+    element("span", turn.side ? "b" : "a", MOVES[ACTION_NAMES[turn.decision.action]] ?? ACTION_NAMES[turn.decision.action]),
+    element("span", "", explain(players[turn.side].name, turn.decision.why)),
   );
   li.onclick = () => {
     playing = false;
@@ -149,22 +172,22 @@ async function loop(): Promise<void> {
 function table(): void {
   const percent = (v: number): string => `${Math.round(v * 100)}%`;
   const rows = results.table.map((r) => [
-    r.name, String(r.rating), percent(r.won / r.games), `${percent(r.interval[0])} to ${percent(r.interval[1])}`, String(r.games), `${r.ms.toFixed(2)} ms`,
+    nameOf(r.name), String(r.rating), percent(r.won / r.games), `${percent(r.interval[0])} to ${percent(r.interval[1])}`, String(r.games), `${r.ms.toFixed(2)} ms`,
   ]);
   const line = (cells: string[], tag: string): HTMLElement => {
     const tr = element("tr", "");
     tr.append(...cells.map((c) => element(tag, "", c)));
     return tr;
   };
-  byId("ratings").replaceChildren(line(["Agent", "Rating", "Win rate", "95% interval", "Games", "Time per move"], "th"), ...rows.map((r) => line(r, "td")));
+  byId("ratings").replaceChildren(line(["Technique", "Rating", "Games won", "Likely range", "Games", "Time per move"], "th"), ...rows.map((r) => line(r, "td")));
   const { calls, invalid } = results.llm;
   byId("note").textContent = calls
-    ? `The language model ran on a local server, so it cannot be picked above. It gave a move that was not legal in ${invalid} of ${calls} turns.`
+    ? `The language model ran on a local server, so it cannot be picked above. It gave a move against the rules in ${invalid} of ${calls} turns.`
     : "";
 }
 
 for (const [select, chosen] of [[pickA, "goap"], [pickB, "mcts"]] as const) {
-  for (const name of Object.keys(agents)) select.append(new Option(name, name, false, name === chosen));
+  for (const name of Object.keys(agents)) select.append(new Option(nameOf(name), name, false, name === chosen));
   select.onchange = restart;
 }
 seed.onchange = restart;
