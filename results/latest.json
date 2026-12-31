@@ -4,80 +4,80 @@
  "table": [
   {
    "name": "mcts",
-   "rating": 1344,
-   "won": 842,
+   "rating": 1352,
+   "won": 841,
    "games": 1020,
    "interval": [
-    0.8009877863606638,
-    0.8475500343334748
+    0.7999599693950044,
+    0.8466244241283687
    ],
-   "ms": 0.9878941265354638
+   "ms": 1.0298220600340064
   },
   {
    "name": "behavior-tree",
-   "rating": 1162,
+   "rating": 1171,
    "won": 608,
    "games": 1020,
    "interval": [
     0.5656591653805102,
     0.6257766973545066
    ],
-   "ms": 0.018538458376069628
+   "ms": 0.01633111255946059
   },
   {
    "name": "goap",
-   "rating": 1137,
+   "rating": 1147,
    "won": 574,
    "games": 1020,
    "interval": [
     0.5321235021343874,
     0.5928958367946031
    ],
-   "ms": 0.02642333330103543
+   "ms": 0.022865785785195804
   },
   {
    "name": "utility",
-   "rating": 1111,
+   "rating": 1120,
    "won": 537,
    "games": 1020,
    "interval": [
     0.4957866874315284,
     0.5569558461791395
    ],
-   "ms": 0.020206088441337845
+   "ms": 0.017039473848318967
   },
   {
    "name": "fsm",
-   "rating": 1091,
-   "won": 510,
+   "rating": 1101,
+   "won": 511,
    "games": 1020,
    "interval": [
-    0.4693726310728202,
-    0.5306273689271799
+    0.47034940331348907,
+    0.5316040238572765
    ],
-   "ms": 0.015843791254637623
-  },
-  {
-   "name": "llm:smollm2-135m-instruct",
-   "rating": 611,
-   "won": 14,
-   "games": 120,
-   "interval": [
-    0.07078052921096241,
-    0.18633501193191693
-   ],
-   "ms": 384.18655271097333
+   "ms": 0.0175599529715065
   },
   {
    "name": "random",
-   "rating": 543,
-   "won": 35,
+   "rating": 562,
+   "won": 39,
    "games": 1020,
    "interval": [
-    0.024774539873174812,
-    0.04734755401322324
+    0.028094367013953365,
+    0.051841435555506604
    ],
-   "ms": 0.0007673682499851441
+   "ms": 0.0006675475239122597
+  },
+  {
+   "name": "llm:qwen2.5",
+   "rating": 546,
+   "won": 10,
+   "games": 120,
+   "interval": [
+    0.045893154816730314,
+    0.14662373772987763
+   ],
+   "ms": 5046.948906843923
   }
  ],
  "wins": {
@@ -87,7 +87,7 @@
    "utility": 9,
    "goap": 3,
    "mcts": 5,
-   "llm:smollm2-135m-instruct": 8
+   "llm:qwen2.5": 12
   },
   "fsm": {
    "random": 193,
@@ -95,7 +95,7 @@
    "utility": 82,
    "goap": 83,
    "mcts": 48,
-   "llm:smollm2-135m-instruct": 19
+   "llm:qwen2.5": 20
   },
   "behavior-tree": {
    "random": 197,
@@ -103,7 +103,7 @@
    "utility": 114,
    "goap": 110,
    "mcts": 52,
-   "llm:smollm2-135m-instruct": 20
+   "llm:qwen2.5": 20
   },
   "utility": {
    "random": 191,
@@ -111,7 +111,7 @@
    "behavior-tree": 86,
    "goap": 91,
    "mcts": 31,
-   "llm:smollm2-135m-instruct": 20
+   "llm:qwen2.5": 20
   },
   "goap": {
    "random": 197,
@@ -119,7 +119,7 @@
    "behavior-tree": 90,
    "utility": 109,
    "mcts": 41,
-   "llm:smollm2-135m-instruct": 20
+   "llm:qwen2.5": 20
   },
   "mcts": {
    "random": 195,
@@ -127,16 +127,15 @@
    "behavior-tree": 148,
    "utility": 169,
    "goap": 159,
-   "llm:smollm2-135m-instruct": 19
+   "llm:qwen2.5": 18
   },
-  "llm:smollm2-135m-instruct": {
-   "random": 12,
-   "fsm": 1,
-   "mcts": 1
+  "llm:qwen2.5": {
+   "random": 8,
+   "mcts": 2
   }
  },
  "llm": {
-  "calls": 3062,
-  "invalid": 2720
+  "calls": 2896,
+  "invalid": 0
  }
 }

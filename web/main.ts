@@ -25,7 +25,7 @@ const ABOUT: Record<string, [name: string, how: string]> = {
   utility: ["Utility", "Gives points to every move and takes the best."],
   goap: ["GOAP", "Chooses a goal and plans the steps to reach it."],
   mcts: ["MCTS", "Plays hundreds of imaginary games before each move."],
-  llm: ["Language model", "A tiny model of 135M that reads the board as text."],
+  llm: ["Language model", "Qwen2.5 7B, which reads the board as text."],
 };
 const nameOf = (id: string): string => ABOUT[id.split(":")[0]]?.[0] ?? id;
 const MOVES: Record<string, string> = { north: "Goes up", south: "Goes down", west: "Goes left", east: "Goes right", shoot: "Shoots", guard: "Covers" };
