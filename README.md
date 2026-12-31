@@ -32,19 +32,21 @@ The hand-made agents share the same [senses](src/agents/senses.ts), so the diffe
 
 | Agent | Rating | Win rate | 95% interval | Time per move |
 |---|---|---|---|---|
-| mcts | 1344 | 83% | 80% to 85% | 0.99 ms |
-| behavior-tree | 1162 | 60% | 57% to 63% | 0.02 ms |
-| goap | 1137 | 56% | 53% to 59% | 0.03 ms |
-| utility | 1111 | 53% | 50% to 56% | 0.02 ms |
-| fsm | 1091 | 50% | 47% to 53% | 0.02 ms |
-| llm (SmolLM2 135M) | 611 | 12% | 7% to 19% | 384 ms |
-| random | 543 | 3% | 2% to 5% | 0.00 ms |
+| mcts | 1352 | 83% | 80% to 85% | 1.03 ms |
+| behavior-tree | 1171 | 60% | 57% to 63% | 0.02 ms |
+| goap | 1147 | 56% | 53% to 59% | 0.02 ms |
+| utility | 1120 | 53% | 50% to 56% | 0.02 ms |
+| fsm | 1101 | 50% | 47% to 53% | 0.02 ms |
+| random | 562 | 4% | 3% to 5% | 0.00 ms |
+| llm (Qwen2.5 7B) | 546 | 8% | 5% to 15% | 5047 ms |
 
 - **Looking ahead beats rules written by hand.** MCTS has no strategy in it, only the rules of the game, and it won between 74% and 85% of its games against each of the other techniques.
 - **The four classic techniques are close.** They know the same things, and the order between them depends on how I tuned each one, not only on the technique.
-- **The model is a tiny one, so this is a floor and not a verdict on LLMs.** SmolLM2 135M was what I could run on a CPU. In 89% of its turns it didn't give a legal move and a random one was played, which is why it ends up near `random`. Illegal replies are counted and shown, not hidden.
+- **Following the rules is not the same as playing well.** Qwen2.5 7B gave a legal move in all of its 2,896 turns, but won 10 of 120 games: 8 of 20 against `random`, 2 of 20 against MCTS and none against the other four. In four games that I replayed to save every move, it could shoot in 26 turns and never did.
+- **A bigger model didn't clearly win more.** SmolLM2 135M won 14 of 120 with a legal move in only 11% of its turns (a random one was played in the rest). The two intervals overlap, so neither can be called better.
+- **This is one model with one prompt, not a verdict on LLMs.** It gets one call per turn and answers with a number, with no room to reason. It ran on a CPU (Q4_K_M, llama.cpp, temperature 0), which is why each move takes 5 seconds.
 
-Ratings are Bradley-Terry strengths on the Elo scale, so the order of the games doesn't matter. Raw results are in [`results/latest.json`](results/latest.json).
+Ratings are Bradley-Terry strengths on the Elo scale, so the order of the games doesn't matter. Raw results are in [`results/latest.json`](results/latest.json), and those of SmolLM2 in [`results/smollm2-135m.json`](results/smollm2-135m.json).
 
 ## Run it
 
